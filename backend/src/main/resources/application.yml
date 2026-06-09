@@ -1,0 +1,54 @@
+server:
+  port: ${SERVER_PORT:8088}
+
+spring:
+  application:
+    name: contact-center-crm
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/contact_center_crm}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:agritech}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: ${FLYWAY_BASELINE_ON_MIGRATE:false}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-change-me-change-me}
+    access-token-minutes: ${JWT_ACCESS_TOKEN_MINUTES:30}
+    refresh-token-days: ${JWT_REFRESH_TOKEN_DAYS:7}
+  asterisk:
+    ari:
+      enabled: ${ASTERISK_ARI_ENABLED:true}
+      base-url: ${ASTERISK_ARI_BASE_URL:http://13.204.61.254:8088/ari}
+      websocket-url: ${ASTERISK_ARI_WS_URL:ws://13.204.61.254:8088/ari/events}
+      username: ${ASTERISK_ARI_USERNAME:asterisk}
+      password: ${ASTERISK_ARI_PASSWORD:Asterisk@2026}
+      app: ${ASTERISK_ARI_APP:contact-center-crm}
+    recordings-path: ${ASTERISK_RECORDINGS_PATH:/var/spool/asterisk/monitor}
+    outbound-endpoint-prefix: ${ASTERISK_OUTBOUND_ENDPOINT_PREFIX:PJSIP}
+  vobiz:
+    enabled: ${VOBIZ_ENABLED:false}
+    base-url: ${VOBIZ_BASE_URL:http://localhost:8090}
+    api-key: ${VOBIZ_API_KEY:}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.contactcenter.crm.security: DEBUG
+    com.contactcenter.crm.telephony: DEBUG
+    com.contactcenter.crm.service: DEBUG
